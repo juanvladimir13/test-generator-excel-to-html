@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="es">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link href="bootstrap.min.css" rel="stylesheet">
+  <title>Banco de preguntas</title>
+</head>
+<body>
+<div class="container mt-5 mb-5">
+  <h3 class="m-0">Sistemas Informáticos</h3>
+
+  <div class="row" id="preguntas">
+    <div class="col-12">
+      {% for area in areas %}
+      <div class="list-group">
+        <a href="{{ area.filename}}" class="list-group-item list-group-item-action">{{ area.name}}</a>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+</body>
+
+</html>

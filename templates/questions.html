@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="es">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link href="bootstrap.min.css" rel="stylesheet">
+  <style>
+    p {
+      cursor: pointer;
+    }
+  </style>
+  <title>{{ area }}</title>
+</head>
+<body class="bg-light bg-gradient">
+<div class="container mt-5 mb-5">
+  <div class="d-flex justify-content-between">
+    <h3 class="m-0">{{ area }}</h3>
+    <a href="index.html" class="btn btn-primary">Ir al inicio</a>
+  </div>
+
+  <div class="row mt-3 mb-3">
+    <div class="form-check form-switch d-flex justify-content-center">
+      <input class="form-check-input me-2" type="checkbox" role="switch" id="inputSimulador" checked>
+      <label class="form-check-label" for="inputSimulador">Simulador</label>
+    </div>
+  </div>
+
+  <div class="row" id="preguntas">
+    {% for pregunta in preguntas_respuestas %}
+
+    <div class="col-12 col-sm-6 border-bottom mb-2">
+      <h5 class="text-uppercase">{{ loop.index }}.- {{ pregunta.enunciado }}</h5>
+      {% for respuesta in pregunta.respuestas %}
+      {% if respuesta.correcta %}
+      <p class="mb-2 p-2 rounded-4 bg-body-secondary fs-6 mb-0" data-respuesta>({{
+        options[loop.index0] }}). {{ respuesta.content }}</p>
+      {% else %}
+      <p class="mb-2 p-2 rounded-4 bg-body-secondary fs-6 mb-0">({{ options[loop.index0] }}). {{
+        respuesta.content }}</p>
+      {% endif %}
+      {% endfor %}
+    </div>
+
+    {% endfor %}
+  </div>
+  <div class="d-flex justify-content-end mt-3">
+    <a href="index.html" class="btn btn-primary">Ir al Inicio</a>
+  </div>
+</div>
+<script>
+  const classRespuestaTrue = 'mb-2 p-2 rounded-4 bg-success-subtle text-success-emphasis fs-6 mb-0'
+  const classRespuestaFalse = 'mb-2 p-2 rounded-4 bg-body-secondary fs-6 mb-0'
+
+  const simulador = document.getElementById('inputSimulador');
+
+  simulador.addEventListener('change', (evt) => {
+    const respuestasCorrectas = document.querySelectorAll("p[data-respuesta]");
+    const className = evt.target.checked ? classRespuestaFalse : classRespuestaTrue;
+
+    respuestasCorrectas.forEach(item => {
+      item.setAttribute('class', className)
+    })
+
+    const respuestas = document.querySelectorAll("p");
+    const styles = evt.target.checked ? "cursor: pointer;" : "cursor: default;";
+    respuestas.forEach(item => {
+      item.style = styles;
+    });
+  });
+
+  const preguntas = document.querySelectorAll('.col-12');
+  preguntas.forEach(item => {
+    item.addEventListener('click', (evt) => {
+      if (simulador.checked && evt.target.nodeName != 'P') return;
+
+      const p = evt.target;
+      const respuesta = p.getAttribute('data-respuesta')
+      if (respuesta) {
+        p.setAttribute('class', classRespuestaTrue);
+        return;
+      }
+
+      const pparent = evt.target.parentNode;
+      const respuestaCorrecta = pparent.querySelector("p[data-respuesta]");
+      respuestaCorrecta.setAttribute('class', classRespuestaTrue);
+    })
+  })
+</script>
+</body>
+
+</html>
