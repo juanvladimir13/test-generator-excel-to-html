@@ -4,7 +4,7 @@ import string
 
 from jinja2 import Environment, FileSystemLoader
 
-from src.reader_test_content import ReaderTestContent
+from app.reader_test_content import ReaderTestContent
 
 env = Environment(
     loader=FileSystemLoader("templates/")
